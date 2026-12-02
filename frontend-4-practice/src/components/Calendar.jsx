@@ -1,98 +1,107 @@
-import { getCalendarGrid, isSameDay, formatMonthYear } from "../utils/date";
+import { getCalendarGrid } from "../utils/date";
 
-function Calendar({
+const MONTHS = [
+  "Январь", "Февраль", "Март", "Апрель", "Май", "Июнь",
+  "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь",
+];
+const WEEKDAYS_SHORT = ["Пн", "Вт", "Ср", "Чт", "Пт", "Сб", "Вс"];
+
+export default function Calendar({
   year,
   month,
-  onMonthChange,
-  onDaySelect,
+  today,
   selectedDay,
-  minDate,
+  onDayClick,
+  onPrevMonth,
+  onNextMonth,
 }) {
-  const cells = getCalendarGrid(year, month);
+  function isBeforeToday(cell) {
+    const cellDate = new Date(cell.year, cell.month, cell.day);
+    const nowDate = new Date(today.year, today.month, today.day);
+    return cellDate < nowDate;
+  }
 
-  // Нарезаем плоский массив ячеек на недели по 7 штук
-  const weeks = [];
+  const cells = getCalendarGrid(year, month);
+  const weeks = new Array();
   for (let i = 0; i < cells.length; i += 7) {
     weeks.push(cells.slice(i, i + 7));
-  }
-
-  const monthLabel = formatMonthYear(year, month);
-
-  function handlePrev() {
-    onMonthChange(month === 0 ? year - 1 : year, month === 0 ? 11 : month - 1);
-  }
-
-  function handleNext() {
-    onMonthChange(month === 11 ? year + 1 : year, month === 11 ? 0 : month + 1);
-  }
-
-  function handleDayClick(cell) {
-    if (cell.isCurrentMonth && !isDisabled(cell)) {
-      onDaySelect(cell.dateObj);
-    }
-  }
-
-  function isDisabled(cell) {
-    if (!cell.isCurrentMonth) return true;
-    if (cell.isDisabled) return true;
-    if (minDate && cell.dateObj < minDate) return true;
-    return false;
-  }
-
-  function buildClassName(cell) {
-    let className = "day";
-    if (!cell.isCurrentMonth) className += " muted";
-    if (isDisabled(cell)) className += " disabled";
-    if (cell.isToday && cell.isCurrentMonth) className += " today";
-    if (selectedDay && cell.isCurrentMonth && isSameDay(cell.dateObj, selectedDay)) {
-      className += " selected";
-    }
-    return className;
   }
 
   return (
     <section className="calendar">
       <div className="calendar-head">
-        <span className="month">{monthLabel}</span>
+        <span className="month">
+          {MONTHS[month]} {year}
+        </span>
         <div className="calendar-nav">
-          <button className="nav-btn nav-prev" type="button" onClick={handlePrev}>
+          <button
+            type="button"
+            className="nav-btn"
+            aria-label="Предыдущий месяц"
+            onClick={onPrevMonth}
+          >
             ‹
           </button>
-          <button className="nav-btn nav-next" type="button" onClick={handleNext}>
+          <button
+            type="button"
+            className="nav-btn"
+            aria-label="Следующий месяц"
+            onClick={onNextMonth}
+          >
             ›
           </button>
         </div>
       </div>
 
       <div className="days-labels">
-        <span>Пн</span>
-        <span>Вт</span>
-        <span>Ср</span>
-        <span>Чт</span>
-        <span>Пт</span>
-        <span>Сб</span>
-        <span>Вс</span>
-      </div>
-
-      <div className="days-grid">
-        {weeks.map((week, weekIndex) => (
-          <div className="week-row" key={weekIndex}>
-            {week.map((cell, cellIndex) => (
-              <button
-                className={buildClassName(cell)}
-                type="button"
-                key={cellIndex}
-                disabled={isDisabled(cell)}
-                onClick={() => handleDayClick(cell)}
-              >
-                {cell.dateObj.getDate()}
-              </button>
-            ))}
-          </div>
+        {WEEKDAYS_SHORT.map((d) => (
+          <span key={d}>{d}</span>
         ))}
       </div>
+
+      {weeks.map((week, wi) => (
+        <div className="week-row" key={wi}>
+          {week.map((cell, ci) => {
+            const disabled = cell.isDisabled || isBeforeToday(cell);
+            const isSelected =
+              !cell.isOtherMonth &&
+              cell.day === selectedDay &&
+              cell.month === month &&
+              cell.year === year;
+            const isToday =
+              !cell.isOtherMonth &&
+              cell.day === today.day &&
+              cell.month === today.month &&
+              cell.year === today.year;
+
+            let className = "day";
+            if (disabled) {
+              className += " disabled";
+            }
+            if (cell.isOtherMonth) {
+              className += " muted";
+            }
+            if (isToday) {
+              className += " today";
+            }
+            if (isSelected) {
+              className += " selected";
+            }
+
+            return (
+              <button
+                type="button"
+                key={ci}
+                className={className}
+                disabled={disabled}
+                onClick={() => onDayClick(cell)}
+              >
+                {cell.day}
+              </button>
+            );
+          })}
+        </div>
+      ))}
     </section>
   );
 }
-
-export default Calendar;
