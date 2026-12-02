@@ -8,7 +8,98 @@
   </head>
   <body>
     <div class="page">
-      <!-- Перенесите вашу верстку. Удалите статичные данные. Подключите скрипт -->
+      <header class="header">
+        <a class="logo" href="#">LOGO</a>
+        <nav class="nav">
+          <a href="#">Услуги</a>
+          <a href="#">Галерея</a>
+          <a href="#">Команда</a>
+          <a href="#">Отзывы</a>
+          <a href="#">Контакты</a>
+        </nav>
+      </header>
+
+      <section class="steps" aria-label="Этапы записи">
+        <div class="step done">
+          <span class="step-circle">1</span><span class="step-line"></span>
+        </div>
+        <div class="step done">
+          <span class="step-circle">2</span><span class="step-line"></span>
+        </div>
+        <div class="step active">
+          <span class="step-circle">3</span><span class="step-line gold"></span>
+        </div>
+        <div class="step">
+          <span class="step-circle">4</span><span class="step-line"></span>
+        </div>
+        <div class="step">
+          <span class="step-circle">5</span>
+        </div>
+      </section>
+
+      <main class="main">
+        <h1 class="page-title">Выберите дату и время</h1>
+
+        <div class="panels">
+
+          <section class="calendar" aria-label="Календарь">
+            <div class="calendar-head">
+              <span class="month"></span>
+              <div class="calendar-nav">
+                <button class="nav-btn nav-prev" type="button" aria-label="Предыдущий месяц">‹</button>
+                <button class="nav-btn nav-next" type="button" aria-label="Следующий месяц">›</button>
+              </div>
+            </div>
+            <div class="days-labels">
+              <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
+              <span>Пт</span><span>Сб</span><span>Вс</span>
+            </div>
+            <div class="days-grid"></div>
+          </section>
+
+          <section class="time" aria-label="Доступное время">
+            <h2 class="time-title">Доступное время</h2>
+            <div class="time-grid"></div>
+          </section>
+        </div>
+
+        <div class="selected-bar">
+          <div class="selected-info">
+            <span class="label">Выбранная дата и время:</span>
+            <span class="value"></span>
+          </div>
+          <button class="next-btn" type="button">Далее</button>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <div class="footer-brand">
+            <span class="footer-logo">LOGO</span>
+            <p class="footer-desc">Дружелюбное описание услуг</p>
+          </div>
+          <div class="footer-col">
+            <span class="footer-title">КОНТАКТЫ</span>
+            <p class="footer-line-item">
+              <span class="footer-icon">📍</span>ул. Садовая, 15, Москва
+            </p>
+            <a class="footer-phone" href="tel:+74951234567">
+              <span class="footer-icon">📞</span>+7 (495) 123-45-67
+            </a>
+          </div>
+          <div class="footer-col">
+            <span class="footer-title">РЕЖИМ РАБОТЫ</span>
+            <p class="footer-line-item">Пн–Пт: 9:00 – 21:00</p>
+            <p class="footer-line-item">Сб–Вс: 10:00 – 19:00</p>
+          </div>
+        </div>
+        <div class="footer-divider"></div>
+        <div class="footer-bottom">
+          <span>© 2026. Все права защищены.</span>
+          <a href="#">Политика конфиденциальности</a>
+        </div>
+      </footer>
     </div>
+    <script src="script.js"></script>
   </body>
 </html>
