@@ -3,9 +3,7 @@ export default function Footer() {
     <footer className="footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <span className="footer-logo">
-            ÉLAIRE
-          </span>
+          <span className="footer-logo">ÉLAIRE</span>
           <p className="footer-desc">Салон красоты и ухода за собой в центре Москвы</p>
         </div>
         <div className="footer-col">

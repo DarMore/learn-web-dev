@@ -53,21 +53,14 @@ function Calendar({
         {weeks.map((week, weekIndex) => (
           <div className="week-row" key={weekIndex}>
             {week.map((cell, dayIndex) => {
-              const isToday =
-                !cell.otherMonth &&
-                cell.day === TODAY.day &&
-                currentMonth === TODAY.month &&
-                currentYear === TODAY.year;
-
-              const isSelected = !cell.otherMonth && cell.day === selectedDay;
-
               const selectable =
                 !cell.otherMonth &&
                 isDateSelectable(cell.day, currentMonth, currentYear, TODAY);
 
+              const isSelected = !cell.otherMonth && cell.day === selectedDay;
+
               let className = "day";
               if (cell.otherMonth) className += " muted";
-              if (isToday) className += " today";
               if (isSelected) className += " selected";
               if (!selectable) className += " disabled";
 
@@ -195,11 +188,12 @@ export default function App() {
       alert("Пожалуйста, выберите время");
       return;
     }
+    const dateObj = new Date(currentYear, currentMonth, selectedDay);
+    const dayName = DAYS_OF_WEEK[dateObj.getDay()];
     alert(
-      "Запись: " +
-        selectedDay + " " +
-        MONTHS_GENITIVE[currentMonth] + " " +
-        currentYear + " в " + selectedTime
+      "Запись: " + dayName + ", " + selectedDay + " " +
+      MONTHS_GENITIVE[currentMonth] + " " + currentYear +
+      " в " + selectedTime
     );
   }
 
