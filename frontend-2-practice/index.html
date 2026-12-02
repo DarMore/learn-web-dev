@@ -3,13 +3,20 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Выбор даты и времени</title>
-    <link rel="stylesheet" href="styles.css" />
+    <title>ÉLAIRE — выбор даты и времени</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
   <body>
     <div class="page">
       <header class="header">
-        <a class="logo" href="#">LOGO</a>
+        <a class="logo" href="#">
+          <span>ÉLAIRE</span>
+        </a>
         <nav class="nav">
           <a href="#">Услуги</a>
           <a href="#">Галерея</a>
@@ -21,19 +28,24 @@
 
       <section class="steps" aria-label="Этапы записи">
         <div class="step done">
-          <span class="step-circle">1</span><span class="step-line"></span>
+          <span class="step-circle">1</span>
+          <span class="step-label">Услуга</span>
         </div>
         <div class="step done">
-          <span class="step-circle">2</span><span class="step-line"></span>
+          <span class="step-circle">2</span>
+          <span class="step-label">Мастер</span>
         </div>
         <div class="step active">
-          <span class="step-circle">3</span><span class="step-line gold"></span>
+          <span class="step-circle">3</span>
+          <span class="step-label">Дата и время</span>
         </div>
         <div class="step">
-          <span class="step-circle">4</span><span class="step-line"></span>
+          <span class="step-circle">4</span>
+          <span class="step-label">Подтверждение</span>
         </div>
         <div class="step">
           <span class="step-circle">5</span>
+          <span class="step-label">Готово</span>
         </div>
       </section>
 
@@ -41,32 +53,98 @@
         <h1 class="page-title">Выберите дату и время</h1>
 
         <div class="panels">
-
           <section class="calendar" aria-label="Календарь">
             <div class="calendar-head">
-              <span class="month"></span>
+              <span class="month">Июнь 2025</span>
               <div class="calendar-nav">
                 <button class="nav-btn nav-prev" type="button" aria-label="Предыдущий месяц">‹</button>
                 <button class="nav-btn nav-next" type="button" aria-label="Следующий месяц">›</button>
               </div>
             </div>
+
             <div class="days-labels">
               <span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span>
               <span>Пт</span><span>Сб</span><span>Вс</span>
             </div>
-            <div class="days-grid"></div>
+
+            <div class="days-grid">
+              <div class="week-row">
+                <button class="day disabled" type="button" disabled>26</button>
+                <button class="day disabled" type="button" disabled>27</button>
+                <button class="day disabled" type="button" disabled>28</button>
+                <button class="day disabled" type="button" disabled>29</button>
+                <button class="day disabled" type="button" disabled>30</button>
+                <button class="day disabled" type="button" disabled>31</button>
+                <button class="day" type="button" data-day="1">1</button>
+              </div>
+              <div class="week-row">
+                <button class="day" type="button" data-day="2">2</button>
+                <button class="day" type="button" data-day="3">3</button>
+                <button class="day" type="button" data-day="4">4</button>
+                <button class="day" type="button" data-day="5">5</button>
+                <button class="day" type="button" data-day="6">6</button>
+                <button class="day" type="button" data-day="7">7</button>
+                <button class="day selected" type="button" data-day="8">8</button>
+              </div>
+              <div class="week-row">
+                <button class="day" type="button" data-day="9">9</button>
+                <button class="day" type="button" data-day="10">10</button>
+                <button class="day" type="button" data-day="11">11</button>
+                <button class="day" type="button" data-day="12">12</button>
+                <button class="day" type="button" data-day="13">13</button>
+                <button class="day" type="button" data-day="14">14</button>
+                <button class="day" type="button" data-day="15">15</button>
+              </div>
+              <div class="week-row">
+                <button class="day" type="button" data-day="16">16</button>
+                <button class="day" type="button" data-day="17">17</button>
+                <button class="day" type="button" data-day="18">18</button>
+                <button class="day" type="button" data-day="19">19</button>
+                <button class="day" type="button" data-day="20">20</button>
+                <button class="day" type="button" data-day="21">21</button>
+                <button class="day" type="button" data-day="22">22</button>
+              </div>
+              <div class="week-row">
+                <button class="day" type="button" data-day="23">23</button>
+                <button class="day" type="button" data-day="24">24</button>
+                <button class="day" type="button" data-day="25">25</button>
+                <button class="day" type="button" data-day="26">26</button>
+                <button class="day" type="button" data-day="27">27</button>
+                <button class="day" type="button" data-day="28">28</button>
+                <button class="day" type="button" data-day="29">29</button>
+              </div>
+              <div class="week-row">
+                <button class="day" type="button" data-day="30">30</button>
+                <button class="day disabled" type="button" disabled>1</button>
+                <button class="day disabled" type="button" disabled>2</button>
+                <button class="day disabled" type="button" disabled>3</button>
+                <button class="day disabled" type="button" disabled>4</button>
+                <button class="day disabled" type="button" disabled>5</button>
+                <button class="day disabled" type="button" disabled>6</button>
+              </div>
+            </div>
           </section>
 
           <section class="time" aria-label="Доступное время">
             <h2 class="time-title">Доступное время</h2>
-            <div class="time-grid"></div>
+            <div class="time-grid">
+              <button class="slot" type="button">10:00</button>
+              <button class="slot busy" type="button" disabled>11:00<span class="slot-note">Занято</span></button>
+              <button class="slot" type="button">12:00</button>
+              <button class="slot" type="button">13:00</button>
+              <button class="slot selected" type="button">14:00</button>
+              <button class="slot busy" type="button" disabled>15:00<span class="slot-note">Занято</span></button>
+              <button class="slot" type="button">16:00</button>
+              <button class="slot" type="button">17:00</button>
+              <button class="slot" type="button">18:00</button>
+            </div>
           </section>
         </div>
 
         <div class="selected-bar">
           <div class="selected-info">
             <span class="label">Выбранная дата и время:</span>
-            <span class="value"></span>
+            <span class="value">Воскресенье, 8 июня 2025 • 14:00</span>
           </div>
           <button class="next-btn" type="button">Далее</button>
         </div>
@@ -75,17 +153,15 @@
       <footer class="footer">
         <div class="footer-inner">
           <div class="footer-brand">
-            <span class="footer-logo">LOGO</span>
-            <p class="footer-desc">Дружелюбное описание услуг</p>
+            <span class="footer-logo">
+              ÉLAIRE
+            </span>
+            <p class="footer-desc">Салон красоты и ухода за собой в центре Москвы</p>
           </div>
           <div class="footer-col">
             <span class="footer-title">КОНТАКТЫ</span>
-            <p class="footer-line-item">
-              <span class="footer-icon">📍</span>ул. Садовая, 15, Москва
-            </p>
-            <a class="footer-phone" href="tel:+74951234567">
-              <span class="footer-icon">📞</span>+7 (495) 123-45-67
-            </a>
+            <p class="footer-line-item">ул. Садовая, 15, Москва</p>
+            <a class="footer-phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
           </div>
           <div class="footer-col">
             <span class="footer-title">РЕЖИМ РАБОТЫ</span>
@@ -95,11 +171,12 @@
         </div>
         <div class="footer-divider"></div>
         <div class="footer-bottom">
-          <span>© 2026. Все права защищены.</span>
+          <span>© 2025 ÉLAIRE. Все права защищены.</span>
           <a href="#">Политика конфиденциальности</a>
         </div>
       </footer>
     </div>
-    <script src="script.js"></script>
+
+    <script src="./script.js"></script>
   </body>
 </html>

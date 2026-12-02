@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./styles.css";
 import Header from "./components/Header.jsx";
+import Steps from "./components/Steps.jsx";
 import Footer from "./components/Footer.jsx";
 import {
   TODAY,
@@ -71,13 +72,15 @@ function Calendar({
               if (!selectable) className += " disabled";
 
               return (
-                <span
+                <button
                   className={className}
+                  type="button"
                   key={dayIndex}
+                  disabled={!selectable}
                   onClick={selectable ? () => onDayClick(cell.day) : undefined}
                 >
                   {cell.day}
-                </span>
+                </button>
               );
             })}
           </div>
@@ -203,6 +206,7 @@ export default function App() {
   return (
     <div className="page">
       <Header />
+      <Steps />
 
       <main className="main">
         <h1 className="page-title">Выберите дату и время</h1>
